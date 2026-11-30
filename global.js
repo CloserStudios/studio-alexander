@@ -341,6 +341,7 @@ function pageInit() {
 
   paraEffect();
 
+  /*
   function currentPage() {
     const pageTitle = document.querySelector('[data-barba="container"]').getAttribute("data-page");
     const pageBreadcrumb = document.querySelector("[current-page]");
@@ -348,6 +349,24 @@ function pageInit() {
     if (!pageBreadcrumb || !pageTitle) return;
 
     pageBreadcrumb.textContent = pageTitle;
+  }
+  currentPage();
+  */
+
+  function currentPage() {
+    const container = document.querySelector('[data-barba="container"]');
+    const pageTitle = container && container.getAttribute("data-page");
+    const pageBreadcrumb = document.querySelector("[current-page]");
+
+    if (!pageBreadcrumb || !pageTitle) return;
+
+    pageBreadcrumb.textContent = pageTitle;
+
+    const isSubPage = /^\/work\/.+/.test(window.location.pathname);
+    if (isSubPage) {
+      const link = pageBreadcrumb.tagName === "A" ? pageBreadcrumb : pageBreadcrumb.closest("a");
+      if (link) link.setAttribute("href", "/work");
+    }
   }
   currentPage();
 
