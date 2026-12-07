@@ -427,25 +427,17 @@ function pageInit() {
     const cycleStart = 2;
     const cycleStep = 0.5;
     const cycleDuration = 1;
-    const parallaxY = -4;
+    const parallaxY = -4; // percent of the image's height
 
     loaderImages.forEach((loaderImage, i) => {
-      const start = cycleStart + i * cycleStep;
-
       tl.to(
         loaderImage,
         {
           clipPath: clipShown,
+          yPercent: parallaxY,
           duration: cycleDuration,
         },
-        start
-      );
-
-      tl.fromTo(
-        loaderImage,
-        { yPercent: 0 },
-        { yPercent: parallaxY, ease: "none", duration: cycleDuration },
-        start
+        cycleStart + i * cycleStep
       );
     });
 
