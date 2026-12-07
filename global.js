@@ -370,8 +370,7 @@ function pageInit() {
     const loader = document.querySelector(".preload-wrapper");
     if (!loader) return;
     const loaderLogo = document.querySelector(".preloader-logo-svg");
-    const loaderInnerBg = document.querySelector(".preload-inner-bg");
-    const loaderInnerImg = document.querySelector(".preload-image-wrapper");
+    const loaderImages = document.querySelector(".preload-image-wrapper");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -399,7 +398,6 @@ function pageInit() {
     gsap.set(connectingLine, { autoAlpha: 1, xPercent: -150 });
     gsap.set(number, { autoAlpha: 1, y: 12 });
 
-
     tl.to(loading, { y: 0, }, 0.25);
 
     tl.to(connectingLine, { xPercent: 0, }, 0.45);
@@ -426,7 +424,7 @@ function pageInit() {
       0.5
     );
 
-    //tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1.5);
+    tl.to(loaderImages, { clipPath: clipShown, duration: 1.5, }, 1.5);
 
     tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
@@ -439,21 +437,13 @@ function pageInit() {
     );
     */
 
-    /*
-    tl.to(loaderInnerBg, {
-      width: 'calc(100vw - 2rem)',
-      height: 'calc(100vh - 2rem)',
-      duration: 1.5,
-    }, 3);
-    */
-
     tl.to('.preload-frame', {
       width: () => innerWidth - 32,   // 2rem at 16px root
       height: () => innerHeight - 32,
       duration: 1.5,
     }, 3);
 
-    tl.to(loaderInnerImg, { scale: 1, duration: 1.5 }, 3);
+    tl.to(loaderImages, { scale: 1, duration: 1.5 }, 3);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
