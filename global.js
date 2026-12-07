@@ -1047,7 +1047,7 @@ function pageInit() {
           tl.fromTo(
             philosophyCard,
             { yPercent: 0 },
-            { yPercent: -5, ease: "none", duration: 1 },
+            { yPercent: -4, ease: "none", duration: 1 },
             0
           );
         });
