@@ -424,7 +424,8 @@ function pageInit() {
       0
     );
 
-    //tl.to(loaderImageWrapper, { clipPath: clipShown, duration: 1.5, }, 2);
+    const cycleStart = 2;   // seconds
+    const cycleStep = 0.5;  // gap between images
 
     loaderImages.slice(0, -1).forEach((loaderImage, i) => {
       tl.to(
@@ -433,28 +434,9 @@ function pageInit() {
           clipPath: clipShown,
           duration: 1,
         },
-        2
+        cycleStart + i * cycleStep
       );
-      /*
-      tl.fromTo(
-        loaderImage,
-        { yPercent: 0 },
-        { yPercent: -4, ease: "none", duration: 1 },
-        0
-      );
-      */
     });
-
-    //tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
-
-    /*
-    tl.fromTo(
-      loaderInnerBg,
-      { clipPath: "inset(30% 30% 30% 30%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
-      3
-    );
-    */
 
     tl.to('.preload-frame', {
       width: () => innerWidth - 32,   // 2rem at 16px root
