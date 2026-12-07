@@ -440,8 +440,8 @@ function pageInit() {
     */
 
     tl.to(loaderInnerBg, {
-      width: '100vw',
-      height: '100vh',
+      width: '100vw - 1rem',
+      height: '100vh - 1rem',
       duration: 1.5,
       ease: 'power3.inOut',
       delay: 0.5
