@@ -1025,14 +1025,11 @@ function pageInit() {
             start: "top 80%",
             end: "bottom 20%",
             scrub: 1,
+            markers: true,
           },
         });
 
         philosophyCards.forEach((philosophyCard, i) => {
-          gsap.set(philosophyCard, { zIndex: philosophyCards.length - i });
-        });
-
-        philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
           tl.to(
             philosophyCard,
             {
@@ -1055,16 +1052,16 @@ function pageInit() {
         const reasonHead = gsap.utils.toArray("[data-reason-head]");
         const reasonSub = gsap.utils.toArray("[data-reason-sub]");
         const reasonCount = document.querySelector("[data-reason-count]");
-
+    
         let countIndex = 0;
-
+    
         function updateCount(nextIndex, direction) {
           if (!reasonCount || nextIndex === countIndex) return;
           countIndex = nextIndex;
-
+    
           const outY = direction > 0 ? "-100%" : "100%";
           const inY = direction > 0 ? "100%" : "-100%";
-
+    
           gsap.killTweensOf(reasonCount);
           gsap.to(reasonCount, {
             yPercent: parseFloat(outY),
@@ -1081,7 +1078,7 @@ function pageInit() {
             },
           });
         }
-
+    
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: reasonTrigger,
@@ -1093,11 +1090,11 @@ function pageInit() {
             refreshPriority: 1,
           },
         });
-
+    
         reasonPanels.forEach((reasonPanel, i) => {
           gsap.set(reasonPanel, { zIndex: reasonPanels.length - i });
         });
-
+    
         reasonPanels.slice(0, -1).forEach((reasonPanel, i) => {
           tl.to(
             reasonPanel,
@@ -1109,27 +1106,27 @@ function pageInit() {
             i
           );
         });
-
+    
         gsap.set(reasonHead, { autoAlpha: 0, y: 30 });
         gsap.set(reasonSub, { autoAlpha: 0, y: 30 });
-
+    
         gsap.set(reasonHead[0], { autoAlpha: 1, y: 0 });
         gsap.set(reasonSub[0], { autoAlpha: 1, y: 0 });
-
+    
         let activeIndex = 0;
-
+    
         function showText(nextIndex, direction) {
           if (nextIndex === activeIndex) return;
-
+    
           const prevIndex = activeIndex;
           activeIndex = nextIndex;
-
+    
           gsap.killTweensOf(reasonHead);
           gsap.killTweensOf(reasonSub);
-
+    
           const outY = direction > 0 ? -30 : 30;
           const inY = direction > 0 ? 30 : -30;
-
+    
           // Out
           gsap.to([reasonHead[prevIndex], reasonSub[prevIndex]], {
             autoAlpha: 0,
@@ -1139,7 +1136,7 @@ function pageInit() {
             stagger: 0.05,
             overwrite: true,
           });
-
+    
           // In
           gsap.fromTo(
             [reasonHead[nextIndex], reasonSub[nextIndex]],
@@ -1154,11 +1151,11 @@ function pageInit() {
             }
           );
         }
-
+    
         // Callbacks
         for (let i = 0; i < reasonHead.length - 1; i++) {
           const t = i + 0.85;
-
+    
           tl.add(() => { showText(i + 1, 1); updateCount(i + 1, 1); }, t);
           tl.add(() => { showText(i, -1); updateCount(i, -1); }, t - 0.001);
         }
@@ -1167,7 +1164,7 @@ function pageInit() {
         reasonPanels.forEach((reasonPanel) => {
           const inner = reasonPanel.querySelector(".h-reasons-image");
           if (!inner) return;
-
+    
           tl.fromTo(
             inner,
             { yPercent: 0 },
