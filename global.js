@@ -448,7 +448,8 @@ function pageInit() {
     */
 
     tl.to('.preload-frame', {
-      width: () => Math.min(innerWidth, innerHeight) - 24, // 2rem at 16px root
+      width: () => innerWidth - 32,   // 2rem at 16px root
+      height: () => innerHeight - 32,
       duration: 1.5,
     }, 3);
 
