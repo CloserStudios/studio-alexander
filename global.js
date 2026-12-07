@@ -427,17 +427,25 @@ function pageInit() {
     const cycleStart = 2;
     const cycleStep = 0.5;
     const cycleDuration = 1;
-
-    tl.set(imagesColor, { display: "block" }, 3);
+    const parallaxY = -4;
 
     loaderImages.forEach((loaderImage, i) => {
+      const start = cycleStart + i * cycleStep;
+
       tl.to(
         loaderImage,
         {
           clipPath: clipShown,
           duration: cycleDuration,
         },
-        cycleStart + i * cycleStep
+        start
+      );
+
+      tl.fromTo(
+        loaderImage,
+        { yPercent: 0 },
+        { yPercent: parallaxY, ease: "none", duration: cycleDuration },
+        start
       );
     });
 
