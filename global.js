@@ -833,6 +833,46 @@ function pageInit() {
   }
   bgColourChange();
 
+  function philosophy() {
+    const trigger = document.querySelector("[data-philosophy-trigger]");
+    const philosophyCards = gsap.utils
+      .toArray("[data-philosophy-card]")
+      .sort((a, b) => getComputedStyle(a).zIndex - getComputedStyle(b).zIndex);
+    if (!trigger || !philosophyCards.length) return;
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: trigger,
+        start: "top 85%",
+        end: "bottom 15%",
+        scrub: true,
+      },
+    });
+
+    philosophyCards.forEach((philosophyCard, i) => {
+      gsap.set(philosophyCard, { zIndex: philosophyCards.length - i });
+    });
+
+    philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
+      tl.to(
+        philosophyCard,
+        {
+          clipPath: "inset(0% 0% 100% 0%)",
+          ease: "none",
+          duration: 1,
+        },
+        i
+      );
+      tl.fromTo(
+        philosophyCard,
+        { yPercent: 0 },
+        { yPercent: -4, ease: "none", duration: 1 },
+        0
+      );
+    });
+  }
+  philosophy();
+
   function desktopAnimations() {
     mm.add("(min-width: 992px)", () => {
       function lazyImage() {
@@ -1014,46 +1054,6 @@ function pageInit() {
       }
       buttonAnim();
 
-      function philosophy() {
-        const trigger = document.querySelector("[data-philosophy-trigger]");
-        const philosophyCards = gsap.utils
-          .toArray("[data-philosophy-card]")
-          .sort((a, b) => getComputedStyle(a).zIndex - getComputedStyle(b).zIndex);
-        if (!trigger || !philosophyCards.length) return;
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: trigger,
-            start: "top 85%",
-            end: "bottom 15%",
-            scrub: true,
-          },
-        });
-
-        philosophyCards.forEach((philosophyCard, i) => {
-          gsap.set(philosophyCard, { zIndex: philosophyCards.length - i });
-        });
-
-        philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
-          tl.to(
-            philosophyCard,
-            {
-              clipPath: "inset(0% 0% 100% 0%)",
-              ease: "none",
-              duration: 1,
-            },
-            i
-          );
-          tl.fromTo(
-            philosophyCard,
-            { yPercent: 0 },
-            { yPercent: -4, ease: "none", duration: 1 },
-            0
-          );
-        });
-      }
-      philosophy();
-
       /*
       function reasonSwiper() {
         const reasonTrigger = document.querySelector("[data-reason-trigger]");
@@ -1186,7 +1186,6 @@ function pageInit() {
       }
       reasonSwiper();
       */
-
     });
   }
   desktopAnimations();
