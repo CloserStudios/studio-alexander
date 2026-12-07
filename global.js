@@ -845,7 +845,7 @@ function pageInit() {
         trigger: trigger,
         start: "top 85%",
         end: "bottom 15%",
-        scrub: true,
+        scrub: 1,
       },
     });
 
