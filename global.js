@@ -371,7 +371,7 @@ function pageInit() {
     if (!loader) return;
     const loaderLogo = document.querySelector(".preloader-logo-svg");
     const loaderInnerBg = document.querySelector(".preload-inner-bg");
-    const loaderInnerImg = document.querySelector(".preload-inner-img");
+    const loaderInnerImg = document.querySelector(".preload-image");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -453,7 +453,7 @@ function pageInit() {
       duration: 1.5,
     }, 3);
 
-    tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 4);
+    tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 3);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
