@@ -440,11 +440,9 @@ function pageInit() {
     */
 
     tl.to(loaderInnerBg, {
-      width: '100vw - 1rem',
-      height: '100vh - 1rem',
+      width: 'calc(100vw - 1rem)',
+      height: 'calc(100vh - 1rem)',
       duration: 1.5,
-      ease: 'power3.inOut',
-      delay: 0.5
     }, 3);
 
     tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 4);
