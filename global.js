@@ -1016,7 +1016,7 @@ function pageInit() {
 
       function philosophy() {
         const trigger = document.querySelector("[data-philosophy-trigger]");
-        const philosophyCards = document.querySelectorAll("[data-philosophy-card]");
+        const philosophyCards = gsap.utils.toArray("[data-philosophy-card]");
         if (!trigger || !philosophyCards.length) return;
 
         const tl = gsap.timeline({
@@ -1041,20 +1041,6 @@ function pageInit() {
             i
           );
         });
-
-        /*
-        philosophyCards.forEach((philosophyCard, i) => {
-          tl.to(
-            philosophyCard,
-            {
-              clipPath: "inset(0% 0% 100% 0%)",
-              ease: "none",
-              duration: 1,
-            },
-            i
-          );
-        });
-        */
       }
       philosophy();
 
