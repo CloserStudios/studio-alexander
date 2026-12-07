@@ -1016,7 +1016,9 @@ function pageInit() {
 
       function philosophy() {
         const trigger = document.querySelector("[data-philosophy-trigger]");
-        const philosophyCards = gsap.utils.toArray("[data-philosophy-card]");
+        const philosophyCards = gsap.utils
+          .toArray("[data-philosophy-card]")
+          .sort((a, b) => getComputedStyle(a).zIndex - getComputedStyle(b).zIndex);
         if (!trigger || !philosophyCards.length) return;
 
         const tl = gsap.timeline({
