@@ -449,8 +449,8 @@ function pageInit() {
       duration: 1.5,
     }, imagesEnd);
 
-    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, 4);
-    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, 4);
+    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
+    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
