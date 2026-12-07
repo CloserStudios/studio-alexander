@@ -424,25 +424,31 @@ function pageInit() {
       0
     );
 
-    const cycleStart = 2;   // seconds
-    const cycleStep = 1;  // gap between images
+    const cycleStart = 2;
+    const cycleStep = 0.5;
+    const cycleDuration = 1;
+    const cycleImages = loaderImages.slice(0, -1);
 
-    loaderImages.slice(0, -1).forEach((loaderImage, i) => {
+    cycleImages.forEach((loaderImage, i) => {
       tl.to(
         loaderImage,
         {
           clipPath: clipShown,
-          duration: 1,
+          duration: cycleDuration,
         },
         cycleStart + i * cycleStep
       );
     });
 
+    const imagesEnd = cycleImages.length
+      ? cycleStart + (cycleImages.length - 1) * cycleStep + cycleDuration
+      : cycleStart;
+
     tl.to('.preload-frame', {
-      width: () => innerWidth - 32,   // 2rem at 16px root
+      width: () => innerWidth - 32,
       height: () => innerHeight - 32,
       duration: 1.5,
-    }, ">");
+    }, imagesEnd);
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, 4);
     tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, 4);
