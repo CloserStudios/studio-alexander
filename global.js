@@ -426,16 +426,26 @@ function pageInit() {
       0.5
     );
 
-    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1);
+    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1.5);
 
     tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
+    /*
     tl.fromTo(
       loaderInnerBg,
       { clipPath: "inset(30% 30% 30% 30%)" },
       { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
       3
     );
+    */
+
+    tl.to(loaderInnerBg, {
+      width: '100vw',
+      height: '100vh',
+      duration: 1.5,
+      ease: 'power3.inOut',
+      delay: 0.5
+    }, 3);
 
     tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 4);
 
