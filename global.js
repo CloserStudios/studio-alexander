@@ -428,7 +428,7 @@ function pageInit() {
     const cycleStep = 0.5;
     const cycleDuration = 1;
 
-    gsap.set(imagesColor, { display: "block" }, 2.5);
+    tl.set(imagesColor, { display: "block" }, 2.5);
 
     loaderImages.forEach((loaderImage, i) => {
       tl.to(
