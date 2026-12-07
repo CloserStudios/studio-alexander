@@ -443,7 +443,7 @@ function pageInit() {
     }, 4);
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, 4);
-    tl.to(imagesColor, { autoAlpha: 1, duration: 1.5 }, 4);
+    tl.from(imagesColor, { autoAlpha: 0, duration: 1.5 }, 4);
     tl.to(loaderImages, { scale: 1, duration: 1.5 }, 4);
 
     tl.to(loader, { opacity: 0 }, ">");
