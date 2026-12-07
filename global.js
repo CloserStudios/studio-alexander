@@ -449,14 +449,14 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    gsap.set(loaderTexts, { clipPath: clipHidden });
+    gsap.set(loaderTexts, { clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)" });
 
     loaderTexts.forEach((loaderText, i) => {
       const start = cycleStart + i * cycleStep;
 
       tl.fromTo(
         loaderText,
-        { clipPath: clipHidden },
+        { clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)" },
         { clipPath: clipShown, duration: cycleDuration },
         start
       );
@@ -464,7 +464,7 @@ function pageInit() {
       if (i > 0) {
         tl.to(
           loaderTexts[i - 1],
-          { clipPath: clipHidden, duration: cycleDuration },
+          { clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)", duration: cycleDuration },
           start
         );
       }
