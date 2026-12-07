@@ -449,15 +449,25 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
+    gsap.set(loaderTexts, { clipPath: clipHidden });
+
     loaderTexts.forEach((loaderText, i) => {
-      tl.to(
+      const start = cycleStart + i * cycleStep;
+
+      tl.fromTo(
         loaderText,
-        {
-          clipPath: clipShown,
-          duration: cycleDuration,
-        },
-        cycleStart + i * cycleStep
+        { clipPath: clipHidden },
+        { clipPath: clipShown, duration: cycleDuration },
+        start
       );
+
+      if (i > 0) {
+        tl.to(
+          loaderTexts[i - 1],
+          { clipPath: clipHidden, duration: cycleDuration },
+          start
+        );
+      }
     });
 
     tl.to('.preload-frame', {
