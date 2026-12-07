@@ -1024,13 +1024,16 @@ function pageInit() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: trigger,
-            start: "top 80%",
-            end: "bottom 20%",
+            start: "top 85%",
+            end: "bottom 25%",
             scrub: 1,
             markers: true,
           },
         });
 
+        philosophyCards.forEach((philosophyCard, i) => {
+          gsap.set(philosophyCard, { zIndex: philosophyCards.length - i });
+        });
 
         philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
           tl.to(
