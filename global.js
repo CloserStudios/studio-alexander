@@ -426,7 +426,7 @@ function pageInit() {
       0.5
     );
 
-    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1.5);
+    //tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1.5);
 
     tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
