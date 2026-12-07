@@ -440,8 +440,8 @@ function pageInit() {
     */
 
     tl.to(loaderInnerBg, {
-      width: 'calc(100vw - 1rem)',
-      height: 'calc(100vh - 1rem)',
+      width: 'calc(100vw - 2rem)',
+      height: 'calc(100vh - 2rem)',
       duration: 1.5,
     }, 3);
 
