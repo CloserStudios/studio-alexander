@@ -439,9 +439,16 @@ function pageInit() {
     );
     */
 
+    /*
     tl.to(loaderInnerBg, {
       width: 'calc(100vw - 2rem)',
       height: 'calc(100vh - 2rem)',
+      duration: 1.5,
+    }, 3);
+    */
+
+    tl.to('.preload-frame', {
+      width: () => Math.min(innerWidth, innerHeight) - 24, // 2rem at 16px root
       duration: 1.5,
     }, 3);
 
