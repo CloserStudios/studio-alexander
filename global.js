@@ -1045,6 +1045,12 @@ function pageInit() {
             },
             i
           );
+          tl.fromTo(
+            philosophyCard,
+            { yPercent: 0 },
+            { yPercent: 5, ease: "none", duration: 1 },
+            0
+          );
         });
       }
       philosophy();
