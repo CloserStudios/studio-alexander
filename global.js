@@ -1029,6 +1029,20 @@ function pageInit() {
           },
         });
 
+
+        philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
+          tl.to(
+            philosophyCard,
+            {
+              clipPath: "inset(0% 0% 100% 0%)",
+              ease: "none",
+              duration: 1,
+            },
+            i
+          );
+        });
+
+        /*
         philosophyCards.forEach((philosophyCard, i) => {
           tl.to(
             philosophyCard,
@@ -1040,6 +1054,7 @@ function pageInit() {
             i
           );
         });
+        */
       }
       philosophy();
 
