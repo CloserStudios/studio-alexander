@@ -370,9 +370,10 @@ function pageInit() {
     const loader = document.querySelector(".preload-wrapper");
     if (!loader) return;
     const loaderLogo = document.querySelector(".preloader-logo-svg");
-    const loaderImages = document.querySelector(".preload-image-wrapper");
-    const imagesMono = document.querySelectorAll(".preload-image-wrapper-m");
-    const imagesColor = document.querySelectorAll(".preload-image-wrapper-c");
+    const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
+    const loaderImages = gsap.utils.toArray("[data-preload-image]");
+
+    const imagesMono = document.querySelector(".preload-image-wrapper__m");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -423,7 +424,26 @@ function pageInit() {
       0
     );
 
-    tl.to(loaderImages, { clipPath: clipShown, duration: 1.5, }, 2);
+    //tl.to(loaderImageWrapper, { clipPath: clipShown, duration: 1.5, }, 2);
+
+    loaderImages.slice(0, -1).forEach((loaderImage, i) => {
+      tl.to(
+        loaderImage,
+        {
+          clipPath: clipShown,
+          duration: 1,
+        },
+        2
+      );
+      /*
+      tl.fromTo(
+        loaderImage,
+        { yPercent: 0 },
+        { yPercent: -4, ease: "none", duration: 1 },
+        0
+      );
+      */
+    });
 
     //tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
@@ -443,8 +463,7 @@ function pageInit() {
     }, 4);
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, 4);
-    tl.from(imagesColor, { autoAlpha: 0, duration: 1.5 }, 4);
-    tl.to(loaderImages, { scale: 1, duration: 1.5 }, 4);
+    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, 4);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
@@ -870,6 +889,7 @@ function pageInit() {
         },
         i
       );
+
       tl.fromTo(
         philosophyCard,
         { yPercent: 0 },
