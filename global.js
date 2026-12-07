@@ -420,14 +420,16 @@ function pageInit() {
     tl.fromTo(
       loaderLogo,
       { autoAlpha: 0, filter: "blur(10px)" },
-      { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
+      { autoAlpha: 1, filter: "blur(0px)", duration: 1.5, },
       0
     );
+
+    tl.to(imagesColor, { display: "block" }, 3.5);
 
     const cycleStart = 2;
     const cycleStep = 0.5;
     const cycleDuration = 1;
-    const parallaxY = -4; // percent of the image's height
+    const parallaxY = -4;
 
     loaderImages.forEach((loaderImage, i) => {
       tl.to(
