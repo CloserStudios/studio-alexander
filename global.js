@@ -341,18 +341,6 @@ function pageInit() {
 
   paraEffect();
 
-  /*
-  function currentPage() {
-    const pageTitle = document.querySelector('[data-barba="container"]').getAttribute("data-page");
-    const pageBreadcrumb = document.querySelector("[current-page]");
-
-    if (!pageBreadcrumb || !pageTitle) return;
-
-    pageBreadcrumb.textContent = pageTitle;
-  }
-  currentPage();
-  */
-
   function currentPage() {
     const container = document.querySelector('[data-barba="container"]');
     const pageTitle = container && container.getAttribute("data-page");
@@ -1026,6 +1014,39 @@ function pageInit() {
       }
       buttonAnim();
 
+      function philosophy() {
+        const trigger = document.querySelector("[data-philosophy-trigger]");
+        const philosophyCards = document.querySelectorAll("[data-philosophy-card]");
+        if (!trigger || !philosophyCards.length) return;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trigger,
+            start: "top 80%",
+            end: "bottom 20%",
+            scrub: 1,
+          },
+        });
+
+        philosophyCards.forEach((philosophyCard, i) => {
+          gsap.set(philosophyCard, { zIndex: philosophyCards.length - i });
+        });
+
+        philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
+          tl.to(
+            philosophyCard,
+            {
+              clipPath: "inset(0% 0% 100% 0%)",
+              ease: "none",
+              duration: 1,
+            },
+            i
+          );
+        });
+      }
+      philosophy();
+
+      /*
       function reasonSwiper() {
         const reasonTrigger = document.querySelector("[data-reason-trigger]");
         if (!reasonTrigger) return;
@@ -1156,6 +1177,8 @@ function pageInit() {
         });
       }
       reasonSwiper();
+      */
+
     });
   }
   desktopAnimations();
