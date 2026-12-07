@@ -420,7 +420,7 @@ function pageInit() {
     tl.fromTo(
       loaderLogo,
       { autoAlpha: 0, filter: "blur(10px)" },
-      { autoAlpha: 1, filter: "blur(0px)", duration: 1.5, },
+      { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
       0
     );
 
@@ -428,15 +428,16 @@ function pageInit() {
 
     const cycleStart = 2;
     const cycleStep = 0.5;
-    const cycleDuration = 1;
-    const parallaxY = -4;
+    const cycleDuration = 1.5;
+    const parallaxFrom = 3;
 
     loaderImages.forEach((loaderImage, i) => {
-      tl.to(
+      tl.fromTo(
         loaderImage,
+        { yPercent: parallaxFrom },
         {
           clipPath: clipShown,
-          yPercent: parallaxY,
+          yPercent: 0,
           duration: cycleDuration,
         },
         cycleStart + i * cycleStep
