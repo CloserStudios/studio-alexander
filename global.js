@@ -399,11 +399,8 @@ function pageInit() {
     gsap.set(number, { autoAlpha: 1, y: 12 });
 
     tl.to(loading, { y: 0, }, 0.25);
-
     tl.to(connectingLine, { xPercent: 0, }, 0.45);
-
     tl.to(number, { y: 0, }, 0.65);
-
     tl.to(
       counter,
       {
@@ -421,12 +418,12 @@ function pageInit() {
       loaderLogo,
       { autoAlpha: 0, filter: "blur(10px)" },
       { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
-      0.5
+      0
     );
 
-    tl.to(loaderImages, { clipPath: clipShown, duration: 1.5, }, 1.5);
+    tl.to(loaderImages, { clipPath: clipShown, duration: 1.5, }, 2);
 
-    tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
+    //tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
     /*
     tl.fromTo(
@@ -441,9 +438,9 @@ function pageInit() {
       width: () => innerWidth - 32,   // 2rem at 16px root
       height: () => innerHeight - 32,
       duration: 1.5,
-    }, 3);
+    }, 4);
 
-    tl.to(loaderImages, { scale: 1, duration: 1.5 }, 3);
+    tl.to(loaderImages, { scale: 1, duration: 1.5 }, 4);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
