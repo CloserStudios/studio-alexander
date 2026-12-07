@@ -453,7 +453,7 @@ function pageInit() {
       duration: 1.5,
     }, 3);
 
-    tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 3);
+    tl.to(loaderInnerImg, { scale: 1, duration: 1.5 }, 3);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
