@@ -427,9 +427,8 @@ function pageInit() {
     const cycleStart = 2;
     const cycleStep = 0.5;
     const cycleDuration = 1;
-    const cycleImages = loaderImages.slice(0, -1);
 
-    cycleImages.forEach((loaderImage, i) => {
+    loaderImages.forEach((loaderImage, i) => {
       tl.to(
         loaderImage,
         {
@@ -440,8 +439,8 @@ function pageInit() {
       );
     });
 
-    const imagesEnd = cycleImages.length
-      ? cycleStart + (cycleImages.length - 1) * cycleStep + cycleDuration
+    const imagesEnd = loaderImages.length
+      ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
     tl.to('.preload-frame', {
