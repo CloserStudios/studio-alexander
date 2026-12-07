@@ -425,7 +425,7 @@ function pageInit() {
     );
 
     const cycleStart = 2;   // seconds
-    const cycleStep = 0.5;  // gap between images
+    const cycleStep = 1;  // gap between images
 
     loaderImages.slice(0, -1).forEach((loaderImage, i) => {
       tl.to(
@@ -442,7 +442,7 @@ function pageInit() {
       width: () => innerWidth - 32,   // 2rem at 16px root
       height: () => innerHeight - 32,
       duration: 1.5,
-    }, 4);
+    }, ">");
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, 4);
     tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, 4);
