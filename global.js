@@ -1025,7 +1025,7 @@ function pageInit() {
           scrollTrigger: {
             trigger: trigger,
             start: "top 85%",
-            end: "bottom 25%",
+            end: "bottom 15%",
             scrub: 1,
             markers: true,
           },
