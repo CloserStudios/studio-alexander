@@ -372,6 +372,7 @@ function pageInit() {
     const loaderLogo = document.querySelector(".preloader-logo-svg");
     const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
     const loaderImages = gsap.utils.toArray("[data-preload-image]");
+    const loaderTexts = gsap.utils.toArray("[data-preload-text]");
     const imagesMono = document.querySelector(".preload-image-wrapper__m");
     const imagesColor = document.querySelector(".preload-image-wrapper__c");
     const counterEl = document.querySelector("[data-counter]");
@@ -447,6 +448,17 @@ function pageInit() {
     const imagesEnd = loaderImages.length
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
+
+    loaderTexts.forEach((loaderText, i) => {
+      tl.to(
+        loaderText,
+        {
+          clipPath: clipShown,
+          duration: cycleDuration,
+        },
+        cycleStart + i * cycleStep
+      );
+    });
 
     tl.to('.preload-frame', {
       width: () => innerWidth - 32,
