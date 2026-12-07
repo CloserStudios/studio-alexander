@@ -1026,8 +1026,7 @@ function pageInit() {
             trigger: trigger,
             start: "top 85%",
             end: "bottom 15%",
-            scrub: 1,
-            markers: true,
+            scrub: true,
           },
         });
 
