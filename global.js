@@ -419,14 +419,14 @@ function pageInit() {
       1
     );
 
-    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 0.5);
-
     tl.fromTo(
       loaderLogo,
       { autoAlpha: 0, filter: "blur(10px)" },
       { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
-      1
+      0.5
     );
+
+    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 1);
 
     tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
 
