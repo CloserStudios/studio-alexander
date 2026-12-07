@@ -1030,7 +1030,7 @@ function pageInit() {
         });
 
 
-        philosophyCards.slice(0, -1).forEach((philosophyCard, i) => {
+        philosophyCards.slice(1).forEach((philosophyCard, i) => {
           tl.to(
             philosophyCard,
             {
