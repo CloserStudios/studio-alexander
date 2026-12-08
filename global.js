@@ -578,7 +578,7 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    const hideDuration = 1;
+    const hideDuration = 2;
 
     tl.to(loaderContainers, {
       clipPath: clipHidden,
