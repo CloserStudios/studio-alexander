@@ -459,11 +459,13 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    tl.to(loaderFrame, {
-      width: () => innerWidth - 32,
-      height: () => innerHeight - 32,
-      duration: 1.5,
-    }, imagesEnd);
+    mm.add("(min-width: 480px)", () => {
+      tl.to(loaderFrame, {
+        width: () => innerWidth - 32,
+        height: () => innerHeight - 32,
+        duration: 1.5,
+      }, imagesEnd);
+    });
 
     mm.add("(max-width: 479px)", () => {
       tl.to(loaderFrame, {
