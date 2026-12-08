@@ -583,7 +583,7 @@ function pageInit() {
     tl.to(loaderContainers, {
       clipPath: clipHidden,
       duration: hideDuration,
-    }, imagesEnd);
+    }, imagesEnd - 1);
 
     tl.to(loading, { y: -12, }, imagesEnd);
     tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
@@ -592,7 +592,7 @@ function pageInit() {
     tl.to(loader, {
       clipPath: clipHidden,
       duration: hideDuration,
-    }, imagesEnd + hideDuration);
+    }, imagesEnd + hideDuration + 2);
   }
 
   function preLoader() {
