@@ -514,6 +514,7 @@ function pageInit() {
     });
 
     gsap.set(loader, { clipPath: clipShown });
+    gsap.set(loaderImageWrapper, { clipPath: clipShown });
     gsap.set(loaderLogo, { autoAlpha: 0 });
     gsap.set(loading, { autoAlpha: 1, y: 12 });
     gsap.set(connectingLine, { autoAlpha: 1, xPercent: -150 });
