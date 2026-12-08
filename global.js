@@ -371,6 +371,7 @@ function pageInit() {
     if (!loader) return;
     const loaderLogo = document.querySelector(".preloader-logo-svg");
     const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
+    const loaderContainers = gsap.utils.toArray("[data-preload-container]");
     const loaderImages = gsap.utils.toArray("[data-preload-image]");
     const loaderTexts = gsap.utils.toArray("[data-preload-text]");
     const imagesMono = document.querySelector(".preload-image-wrapper__m");
@@ -432,13 +433,26 @@ function pageInit() {
     const cycleDuration = 1.5;
     const parallaxFrom = 3;
 
+
     loaderImages.forEach((loaderImage, i) => {
       tl.fromTo(
         loaderImage,
         { yPercent: parallaxFrom },
         {
-          clipPath: clipShown,
+          //clipPath: clipShown,
           yPercent: 0,
+          duration: cycleDuration,
+        },
+        cycleStart + i * cycleStep
+      );
+    });
+
+
+    loaderContainers.forEach((loaderContainer, i) => {
+      tl.to(
+        loaderContainer,
+        {
+          clipPath: clipShown,
           duration: cycleDuration,
         },
         cycleStart + i * cycleStep
@@ -450,25 +464,6 @@ function pageInit() {
       : cycleStart;
 
     gsap.set(loaderTexts, { clipPath: clipHidden });
-
-    loaderTexts.forEach((loaderText, i) => {
-      const start = cycleStart + i * cycleStep;
-
-      tl.fromTo(
-        loaderText,
-        { clipPath: clipHidden },
-        { clipPath: clipShown, duration: cycleDuration },
-        start
-      );
-
-      if (i > 0) {
-        tl.to(
-          loaderTexts[i - 1],
-          { clipPath: clipHidden, duration: cycleDuration },
-          start
-        );
-      }
-    });
 
     tl.to('.preload-frame', {
       width: () => innerWidth - 32,
