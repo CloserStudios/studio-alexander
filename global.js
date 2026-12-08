@@ -577,10 +577,12 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
+    const wrapperStart = cycleStart + loaderImages.length * cycleStep;
+
     tl.to(loaderImageWrapper, {
       clipPath: clipHidden,
-      duration: 0.5,
-    }, imagesEnd);
+      duration: cycleDuration,
+    }, wrapperStart);
 
     tl.to(loading, { y: -12, }, imagesEnd);
     tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
@@ -589,7 +591,7 @@ function pageInit() {
     tl.to(loader, {
       clipPath: clipHidden,
       duration: 0.5,
-    }, imagesEnd + 0.5);
+    }, wrapperStart + cycleDuration);
   }
 
   function preLoader() {
