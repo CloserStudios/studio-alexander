@@ -487,9 +487,13 @@ function pageInit() {
   function defaultPreLoader() {
     const loader = document.querySelector(".preload-wrapper");
     if (!loader) return;
-    const loaderLogo = document.querySelector(".preloader-logo-svg");
-    const loaderInnerBg = document.querySelector(".preload-inner-bg");
-    const loaderInnerImg = document.querySelector(".preload-inner-img");
+    const loaderLogo = document.querySelector(".preload-logo-svg");
+    const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
+    const loaderContainers = gsap.utils.toArray("[data-preload-container]");
+    const loaderImages = gsap.utils.toArray("[data-preload-image]");
+    const imagesMono = document.querySelector(".preload-image-wrapper__m");
+    const imagesColor = document.querySelector(".preload-image-wrapper__c");
+    const loaderFrame = document.querySelector(".preload-frame");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -517,13 +521,9 @@ function pageInit() {
     gsap.set(connectingLine, { autoAlpha: 1, xPercent: -150 });
     gsap.set(number, { autoAlpha: 1, y: 12 });
 
-
     tl.to(loading, { y: 0, }, 0.25);
-
     tl.to(connectingLine, { xPercent: 0, }, 0.45);
-
     tl.to(number, { y: 0, }, 0.65);
-
     tl.to(
       counter,
       {
@@ -537,25 +537,68 @@ function pageInit() {
       1
     );
 
-    tl.to(loaderInnerImg, { clipPath: clipShown, duration: 1.5, }, 0.5);
-
     tl.fromTo(
       loaderLogo,
-      { autoAlpha: 0, filter: "blur(10px)" },
+      { autoAlpha: 0, filter: "blur(4px)" },
       { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
-      1
+      0
     );
 
-    tl.to(loaderLogo, { autoAlpha: 0, duration: 1 }, 3);
+    tl.to(imagesColor, { display: "block" }, 3.5);
 
-    tl.fromTo(
-      loaderInnerBg,
-      { clipPath: "inset(30% 30% 30% 30%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
-      3
-    );
+    const cycleStart = 1.5;
+    const cycleStep = 0.5;
+    const cycleDuration = 1.5;
+    const parallaxFrom = 3;
 
-    tl.to(loaderInnerImg, { scale: 1, duration: 1 }, 4);
+    loaderImages.forEach((loaderImage, i) => {
+      tl.fromTo(
+        loaderImage,
+        { yPercent: parallaxFrom },
+        {
+          yPercent: 0,
+          duration: cycleDuration,
+        },
+        cycleStart + i * cycleStep
+      );
+    });
+
+    loaderContainers.forEach((loaderContainer, i) => {
+      tl.to(
+        loaderContainer,
+        {
+          clipPath: clipShown,
+          duration: cycleDuration,
+        },
+        cycleStart + i * cycleStep
+      );
+    });
+
+    const imagesEnd = loaderImages.length
+      ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
+      : cycleStart;
+
+    mm.add("(min-width: 480px)", () => {
+      tl.to(loaderFrame, {
+        width: () => innerWidth - 32,
+        height: () => innerHeight - 32,
+        duration: 1.5,
+      }, imagesEnd);
+    });
+
+    mm.add("(max-width: 479px)", () => {
+      tl.to(loaderFrame, {
+        width: () => innerWidth - 16,
+        height: () => innerHeight - 16,
+        duration: 1.5,
+      }, imagesEnd);
+    });
+
+    tl.to(loading, { y: -12, }, imagesEnd);
+    tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
+    tl.to(number, { y: -12, }, imagesEnd);
+    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
+    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
