@@ -1041,8 +1041,8 @@ function pageInit() {
           const img = projectImage.tagName === "IMG" ? projectImage : projectImage.querySelector("img");
           img?.decode?.().catch(() => { });
 
-          tl.eventCallback("onStart", () => { projectImage.style.willChange = "transform"; });
-          tl.eventCallback("onReverseComplete", () => { projectImage.style.willChange = ""; });
+          const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          if (canHover) projectImage.style.willChange = "transform";
         });
       }
       projectHover();
