@@ -71,9 +71,6 @@ function menuAnimation() {
     tl.reversed() ? tl.play() : tl.timeScale(1).reverse(0);
   };
 
-  menuButton.addEventListener("click", toggle);
-  menuBackground.addEventListener("click", toggle);
-  //menuLinks.forEach(link => link.addEventListener("click", toggle));
   const desktopQuery = window.matchMedia("(min-width: 668px)");
 
   menuButton.addEventListener("click", toggle);
@@ -1475,9 +1472,6 @@ if (document.readyState === "loading") {
 
 barba.hooks.beforeEnter((data) => {
   navColour(data.next.container);
-});
-
-barba.hooks.beforeLeave(() => {
 });
 
 barba.hooks.afterEnter((data) => {
