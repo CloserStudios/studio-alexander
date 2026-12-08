@@ -475,11 +475,11 @@ function pageInit() {
       }, imagesEnd);
     });
 
-    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
-    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
     tl.to(loading, { y: -12, }, imagesEnd);
     tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
     tl.to(number, { y: -12, }, imagesEnd);
+    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
+    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
