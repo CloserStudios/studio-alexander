@@ -420,14 +420,14 @@ function pageInit() {
 
     tl.fromTo(
       loaderLogo,
-      { autoAlpha: 0, filter: "blur(10px)" },
+      { autoAlpha: 0, filter: "blur(4px)" },
       { autoAlpha: 1, filter: "blur(0px)", duration: 2, },
       0
     );
 
     tl.to(imagesColor, { display: "block" }, 3.5);
 
-    const cycleStart = 2;
+    const cycleStart = 1.5;
     const cycleStep = 0.5;
     const cycleDuration = 1.5;
     const parallaxFrom = 3;
@@ -477,6 +477,9 @@ function pageInit() {
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
     tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
+    tl.to(loading, { y: -12, }, imagesEnd);
+    tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
+    tl.to(number, { y: -12, }, imagesEnd);
 
     tl.to(loader, { opacity: 0 }, ">");
   }
