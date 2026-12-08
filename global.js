@@ -433,7 +433,6 @@ function pageInit() {
     const cycleDuration = 1.5;
     const parallaxFrom = 3;
 
-
     loaderImages.forEach((loaderImage, i) => {
       tl.fromTo(
         loaderImage,
@@ -446,7 +445,6 @@ function pageInit() {
         cycleStart + i * cycleStep
       );
     });
-
 
     loaderContainers.forEach((loaderContainer, i) => {
       tl.to(
@@ -463,7 +461,6 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    gsap.set(loaderTexts, { clipPath: clipHidden });
 
     tl.to('.preload-frame', {
       width: () => innerWidth - 32,
