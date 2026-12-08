@@ -449,15 +449,24 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    const clipCssHidden = 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)'; // must match your CSS
+    gsap.set(loaderTexts, { clipPath: clipHidden });
 
     loaderTexts.forEach((loaderText, i) => {
       const start = cycleStart + i * cycleStep;
 
-      tl.to(loaderText, { clipPath: clipShown, duration: cycleDuration }, start);
+      tl.fromTo(
+        loaderText,
+        { clipPath: clipHidden },
+        { clipPath: clipShown, duration: cycleDuration },
+        start
+      );
 
       if (i > 0) {
-        tl.to(loaderTexts[i - 1], { clipPath: clipCssHidden, duration: cycleDuration }, start);
+        tl.to(
+          loaderTexts[i - 1],
+          { clipPath: clipHidden, duration: cycleDuration },
+          start
+        );
       }
     });
 
