@@ -544,7 +544,7 @@ function pageInit() {
       0
     );
 
-    tl.to(imagesColor, { display: "block" }, 3.5);
+    tl.to(loaderLogo, { display: "none" }, 3);
 
     const cycleStart = 1.5;
     const cycleStep = 0.5;
@@ -578,29 +578,20 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    mm.add("(min-width: 480px)", () => {
-      tl.to(loaderFrame, {
-        width: () => innerWidth - 32,
-        height: () => innerHeight - 32,
-        duration: 1.5,
-      }, imagesEnd);
-    });
 
-    mm.add("(max-width: 479px)", () => {
-      tl.to(loaderFrame, {
-        width: () => innerWidth - 16,
-        height: () => innerHeight - 16,
-        duration: 1.5,
-      }, imagesEnd);
-    });
+    tl.to(loaderContainers, {
+      clipPath: clipHidden,
+      duration: 1,
+    }, imagesEnd);
 
     tl.to(loading, { y: -12, }, imagesEnd);
     tl.to(connectingLine, { xPercent: 150, }, imagesEnd);
     tl.to(number, { y: -12, }, imagesEnd);
-    tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
-    tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
 
-    tl.to(loader, { opacity: 0 }, ">");
+    tl.to(loader, {
+      clipPath: clipHidden,
+      duration: 1,
+    }, ">");
   }
 
   function preLoader() {
