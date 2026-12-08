@@ -338,7 +338,6 @@ function pageInit() {
       );
     });
   }
-
   paraEffect();
 
   function currentPage() {
@@ -460,12 +459,19 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-
     tl.to(loaderFrame, {
       width: () => innerWidth - 32,
       height: () => innerHeight - 32,
       duration: 1.5,
     }, imagesEnd);
+
+    mm.add("(max-width: 479px)", () => {
+      tl.to(loaderFrame, {
+        width: () => innerWidth - 16,
+        height: () => innerHeight - 16,
+        duration: 1.5,
+      }, imagesEnd);
+    });
 
     tl.to(imagesMono, { autoAlpha: 0, duration: 1.5 }, imagesEnd);
     tl.to(loaderImageWrapper, { scale: 1, duration: 1.5 }, imagesEnd);
@@ -1447,7 +1453,6 @@ barba.hooks.beforeEnter((data) => {
 });
 
 barba.hooks.beforeLeave(() => {
-
 });
 
 barba.hooks.afterEnter((data) => {
@@ -1481,7 +1486,6 @@ barba.init({
           },
           0
         );
-
         return tl;
       },
 
