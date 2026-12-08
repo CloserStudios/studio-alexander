@@ -491,9 +491,6 @@ function pageInit() {
     const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
     const loaderContainers = gsap.utils.toArray("[data-preload-container]");
     const loaderImages = gsap.utils.toArray("[data-preload-image]");
-    const imagesMono = document.querySelector(".preload-image-wrapper__m");
-    const imagesColor = document.querySelector(".preload-image-wrapper__c");
-    const loaderFrame = document.querySelector(".preload-frame");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -579,9 +576,9 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
-    tl.to(loaderContainers, {
+    tl.to(loaderImageWrapper, {
       clipPath: clipHidden,
-      duration: 0.1,
+      duration: 0.5,
     }, imagesEnd);
 
     tl.to(loading, { y: -12, }, imagesEnd);
