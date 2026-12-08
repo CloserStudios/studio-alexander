@@ -1037,6 +1037,12 @@ function pageInit() {
             opacityTo(0);
             tl.timeScale(1.8).reverse();
           });
+
+          const img = projectImage.tagName === "IMG" ? projectImage : projectImage.querySelector("img");
+          img?.decode?.().catch(() => { });
+
+          tl.eventCallback("onStart", () => { projectImage.style.willChange = "transform"; });
+          tl.eventCallback("onReverseComplete", () => { projectImage.style.willChange = ""; });
         });
       }
       projectHover();
