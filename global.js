@@ -578,10 +578,11 @@ function pageInit() {
       ? cycleStart + (loaderImages.length - 1) * cycleStep + cycleDuration
       : cycleStart;
 
+    const hideDuration = 1;
 
     tl.to(loaderContainers, {
       clipPath: clipHidden,
-      duration: 1,
+      duration: hideDuration,
     }, imagesEnd);
 
     tl.to(loading, { y: -12, }, imagesEnd);
@@ -590,8 +591,8 @@ function pageInit() {
 
     tl.to(loader, {
       clipPath: clipHidden,
-      duration: 1,
-    }, ">");
+      duration: hideDuration,
+    }, imagesEnd + hideDuration);
   }
 
   function preLoader() {
