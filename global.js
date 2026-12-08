@@ -369,13 +369,13 @@ function pageInit() {
   function homePreLoader() {
     const loader = document.querySelector(".preload-wrapper");
     if (!loader) return;
-    const loaderLogo = document.querySelector(".preloader-logo-svg");
+    const loaderLogo = document.querySelector(".preload-logo-svg");
     const loaderImageWrapper = document.querySelector(".preload-image-wrapper");
     const loaderContainers = gsap.utils.toArray("[data-preload-container]");
     const loaderImages = gsap.utils.toArray("[data-preload-image]");
-    const loaderTexts = gsap.utils.toArray("[data-preload-text]");
     const imagesMono = document.querySelector(".preload-image-wrapper__m");
     const imagesColor = document.querySelector(".preload-image-wrapper__c");
+    const loaderFrame = document.querySelector(".preload-frame");
     const counterEl = document.querySelector("[data-counter]");
     const loading = document.querySelector("[data-loading]");
     const connectingLine = document.querySelector("[data-connecting-line]");
@@ -438,7 +438,6 @@ function pageInit() {
         loaderImage,
         { yPercent: parallaxFrom },
         {
-          //clipPath: clipShown,
           yPercent: 0,
           duration: cycleDuration,
         },
@@ -462,7 +461,7 @@ function pageInit() {
       : cycleStart;
 
 
-    tl.to('.preload-frame', {
+    tl.to(loaderFrame, {
       width: () => innerWidth - 32,
       height: () => innerHeight - 32,
       duration: 1.5,
