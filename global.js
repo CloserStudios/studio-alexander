@@ -591,7 +591,7 @@ function pageInit() {
     tl.to(loader, {
       clipPath: clipHidden,
       duration: 0.5,
-    }, wrapperStart + 0.5);
+    }, wrapperStart + 1);
   }
 
   function preLoader() {
