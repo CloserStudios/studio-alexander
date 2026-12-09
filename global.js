@@ -279,7 +279,8 @@ function pageInit() {
         mask: "lines",
         autoSplit: true,
         onSplit(self) {
-          self.lines.forEach((line) => line.parentElement.classList.add("split-mask"));
+          const masks = self.lines.map((line) => line.parentElement);
+          masks.forEach((m) => m.classList.add("split-mask"));
           return gsap.from(self.lines, {
             duration: 1.5,
             y: 50,
@@ -291,6 +292,9 @@ function pageInit() {
               start: "top 80%",
               toggleActions: "play none none reverse",
             },
+            onStart: () => gsap.set(masks, { overflow: "clip" }),
+            onComplete: () => gsap.set(masks, { overflow: "visible" }),
+            onReverseStart: () => gsap.set(masks, { overflow: "clip" }),
           });
         },
       });
