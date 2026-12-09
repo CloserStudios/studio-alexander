@@ -279,8 +279,7 @@ function pageInit() {
         mask: "lines",
         autoSplit: true,
         onSplit(self) {
-          const masks = self.lines.map((line) => line.parentElement);
-          masks.forEach((m) => m.classList.add("split-mask"));
+          self.lines.forEach((line) => line.parentElement.classList.add("split-mask"));
           return gsap.from(self.lines, {
             duration: 1.5,
             y: 50,
@@ -292,9 +291,6 @@ function pageInit() {
               start: "top 80%",
               toggleActions: "play none none reverse",
             },
-            onStart: () => masks.forEach((m) => m.classList.remove("split-done")),
-            onComplete: () => masks.forEach((m) => m.classList.add("split-done")),
-            onReverseStart: () => masks.forEach((m) => m.classList.remove("split-done")),
           });
         },
       });
