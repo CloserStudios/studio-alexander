@@ -882,7 +882,7 @@ function pageInit() {
 
     document.querySelectorAll('[data-p-subheading]').forEach(el => {
       const raw = el.textContent;
-      const html = raw.replace(/\*([^*]+)\*/g, '<span class="technical__breadcrumb">$1</span>');
+      const html = raw.replace(/\*([^*]+)\*/g, '<span class="h6__emphasis">$1</span>');
       el.innerHTML = html;
     });
   }
