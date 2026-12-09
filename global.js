@@ -619,11 +619,10 @@ function pageInit() {
       SplitText.create(el, {
         type: "lines",
         mask: "lines",
-        //autoSplit: true,
         onSplit: (self) => {
+          self.lines.forEach((line) => line.parentElement.classList.add("split-mask"));
           gsap.set(el, { visibility: "visible" });
           gsap.set(self.lines, { yPercent: 100, autoAlpha: 0 });
-
           pageLoadTl.to(
             self.lines,
             {
