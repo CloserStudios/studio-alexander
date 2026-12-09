@@ -292,9 +292,9 @@ function pageInit() {
               start: "top 80%",
               toggleActions: "play none none reverse",
             },
-            onStart: () => gsap.set(masks, { overflow: "clip" }),
-            onComplete: () => gsap.set(masks, { overflow: "visible" }),
-            onReverseStart: () => gsap.set(masks, { overflow: "clip" }),
+            onStart: () => masks.forEach((m) => m.classList.remove("split-done")),
+            onComplete: () => masks.forEach((m) => m.classList.add("split-done")),
+            onReverseStart: () => masks.forEach((m) => m.classList.remove("split-done")),
           });
         },
       });
