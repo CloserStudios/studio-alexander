@@ -795,17 +795,15 @@ function pageInit() {
     const original = marquee.firstElementChild;
     if (!original) return;
 
-    // Remove previous clones (if rerun)
     marquee.querySelectorAll(".is-clone").forEach((el) => el.remove());
 
-    // Measure one segment
     const segmentWidth = original.getBoundingClientRect().width;
     const trackGap = parseFloat(getComputedStyle(marquee).gap) || 0;
     const step = segmentWidth + trackGap;
 
     // Ensure enough segments exist for seamless fill
     const viewport = marquee.getBoundingClientRect().width;
-    const needed = Math.ceil((viewport * 2) / step); // enough to always cover while looping
+    const needed = Math.ceil((viewport * 2) / step);
 
     for (let i = 0; i < needed; i++) {
       const clone = original.cloneNode(true);
@@ -879,7 +877,7 @@ function pageInit() {
 
     document.querySelectorAll('[data-p-subheading]').forEach(el => {
       const raw = el.textContent;
-      const html = raw.replace(/\*([^*]+)\*/g, '<span class="h6__emphasis">$1</span>');
+      const html = raw.replace(/\*([^*]+)\*/g, '<span class="technical__breadcrumb">$1</span>');
       el.innerHTML = html;
     });
   }
