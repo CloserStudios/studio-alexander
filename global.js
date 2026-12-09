@@ -76,6 +76,11 @@ function menuAnimation() {
   menuButton.addEventListener("click", toggle);
   menuBackground.addEventListener("click", toggle);
   menuLinks.forEach(link => link.addEventListener("click", toggle));
+  if (navLogo) {
+    navLogo.addEventListener("click", () => {
+      if (!desktopQuery.matches && !tl.reversed()) tl.timeScale(1).reverse(0);
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !tl.reversed()) tl.timeScale(1).reverse(0);
