@@ -9,7 +9,7 @@ const clipShown = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
 const getContainer = () => document.querySelector('[data-barba="container"]');
 
 function globalInit() {
-  lenis = new Lenis();
+  lenis = new Lenis({ smoothWheel: false });
 
   lenis.on("scroll", ScrollTrigger.update);
 
